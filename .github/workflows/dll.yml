@@ -10,6 +10,7 @@ jobs:
           dotnet-version: 8.0.x
       - run: unzip -o AftonMod.zip
       - run: cd AftonMod && dotnet nuget add source https://nuget.reactor.gg/v3/index.json -n reactor --configfile nuget.config
+      - run: cd AftonMod && dotnet add AftonMod.csproj package BepInEx.IL2CPP.MSBuild --version 2.1.0-rc.1
       - run: cd AftonMod && dotnet build -c Release
       - uses: actions/upload-artifact@v4
         with:
