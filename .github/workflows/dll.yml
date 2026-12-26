@@ -8,9 +8,9 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - run: unzip -o AftonV3*.zip -d afton
-      - run: cd afton && dotnet build AftonSolo.csproj -c Release
+      - run: unzip -o PalhacoV1*.zip -d palhaco
+      - run: cd palhaco && dotnet build Palhaco.csproj -c Release
       - uses: actions/upload-artifact@v4
         with:
-          name: Afton
-          path: afton/bin/Release/net6.0/AftonSolo.dll
+          name: Palhaco
+          path: palhaco/bin/Release/net6.0/Palhaco.dll
