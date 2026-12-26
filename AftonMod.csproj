@@ -1,0 +1,23 @@
+name: Compilar DLL
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Extrair e compilar
+        run: |
+          unzip -o AftonMod*.zip -d mod
+          cd mod
+          dotnet build AftonMod.csproj -c Release
+          mkdir ../saida
+          cp bin/Release/net6.0/AftonMod.dll ../saida/
+          cp "$(find ~/.nuget/packages/allofus.miraapi/0.6.2/lib -name MiraAPI.dll | head -n1)" ../saida/
+          cp "$(find ~/.nuget/packages/reactor/2.5.0-ci.371/lib -name Reactor.dll | head -n1)" ../saida/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AftonMod
+          path: saida/*.dll
