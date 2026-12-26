@@ -8,16 +8,9 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - name: Extrair e compilar
-        run: |
-          unzip -o "AftonMod (2) (2).zip" -d mod
-          cd mod
-          dotnet build AftonMod.csproj -c Release
-          mkdir ../saida
-          cp bin/Release/net6.0/AftonMod.dll ../saida/
-          cp "$(find ~/.nuget/packages/allofus.miraapi/0.6.2/lib -name MiraAPI.dll | head -n1)" ../saida/
-          cp "$(find ~/.nuget/packages/reactor/2.5.0-ci.371/lib -name Reactor.dll | head -n1)" ../saida/
+      - run: unzip -o AftonSolo.zip -d solo
+      - run: cd solo && dotnet build AftonSolo.csproj -c Release
       - uses: actions/upload-artifact@v4
         with:
-          name: AftonNovo
-          path: saida/*.dll
+          name: AftonSolo
+          path: solo/bin/Release/net6.0/AftonSolo.dll
