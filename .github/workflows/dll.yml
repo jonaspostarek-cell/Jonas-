@@ -8,9 +8,10 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - run: unzip -o PalhacoV1*.zip -d palhaco
-      - run: cd palhaco && dotnet build Palhaco.csproj -c Release
+      - run: unzip -o FuncoesV3*.zip -d funcoes
+      - run: cd funcoes && dotnet build Funcoes.csproj -c Release
       - uses: actions/upload-artifact@v4
         with:
-          name: Palhaco
-          path: palhaco/bin/Release/net6.0/Palhaco.dll
+          name: Funcoes
+          path: funcoes/bin/Release/net6.0/Funcoes.dll
+          
