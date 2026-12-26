@@ -8,7 +8,7 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - run: unzip -o MarioV2*.zip -d mario
+      - run: unzip -o MarioV4*.zip -d mario
       - run: cd mario && dotnet build Marionetista.csproj -c Release
       - uses: actions/upload-artifact@v4
         with:
