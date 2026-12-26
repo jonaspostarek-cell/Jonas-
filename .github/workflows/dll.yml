@@ -8,10 +8,9 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - run: unzip -o FuncoesV3*.zip -d funcoes
+      - run: unzip -o "FuncoesV3 (2).zip" -d funcoes
       - run: cd funcoes && dotnet build Funcoes.csproj -c Release
       - uses: actions/upload-artifact@v4
         with:
           name: Funcoes
           path: funcoes/bin/Release/net6.0/Funcoes.dll
-          
