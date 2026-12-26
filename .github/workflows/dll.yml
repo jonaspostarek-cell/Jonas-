@@ -12,7 +12,8 @@ jobs:
       - run: cd AftonMod && dotnet nuget add source https://nuget.reactor.gg/v3/index.json -n reactor --configfile nuget.config
       - run: cd AftonMod && dotnet add AftonMod.csproj package BepInEx.IL2CPP.MSBuild --version 2.1.0-rc.1
       - run: cd AftonMod && dotnet build -c Release
+      - run: mkdir saida && cp AftonMod/bin/Release/net6.0/AftonMod.dll saida/ && find ~/.nuget/packages/reactor ~/.nuget/packages/allofus.miraapi -name Reactor.dll -exec cp {} saida/ \; -o -name MiraAPI.dll -exec cp {} saida/ \;
       - uses: actions/upload-artifact@v4
         with:
-          name: AftonDLL
-          path: AftonMod/bin/Release/net6.0/AftonMod.dll
+          name: AftonCompleto
+          path: saida/
