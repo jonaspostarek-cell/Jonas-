@@ -5,10 +5,15 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - run:  unzip -o NeutrosV10*.zip -d funcoes
+      - run: |
+          ZIP=$(for f in Neutros*.zip; do echo "$(git log -1 --format=%ct -- "$f") $f"; done | sort -n | tail -n1 | cut -d' ' -f2-)
+          echo "Usando $ZIP"
+          unzip -o "$ZIP" -d funcoes
       - run: cd funcoes && dotnet build Funcoes.csproj -c Release
       - uses: actions/upload-artifact@v4
         with:
