@@ -2,15 +2,15 @@ name: dll
 on: [push, workflow_dispatch]
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - run:  unzip -o NeutrosV8*.zip -d funcoes
-      - run: cd funcoes && dotnet build Funcoes.csproj -c Release
+      - run: unzip -o FreeFire.zip
+      - run: cd FreeFire && dotnet build -c Release
       - uses: actions/upload-artifact@v4
         with:
-          name: Funcoes
-          path: funcoes/bin/Release/net6.0/Funcoes.dll
+          name: FreeFire
+          path: FreeFire/bin/Release/net6.0/FreeFire.dll
